@@ -1,1 +1,1 @@
-<script>window.DG_READING_PROGRESS = {{ pluginSettings | dump | safe }};</script>
+<script type="application/json" id="dg-reading-progress-config">{{ (pluginSettings or {}) | dump | replace("<", "\\u003c") | replace(">", "\\u003e") | safe }}</script>

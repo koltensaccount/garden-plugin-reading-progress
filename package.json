@@ -1,6 +1,8 @@
 {
   "name": "garden-plugin-reading-progress",
   "version": "1.0.1",
+  "description": "A theme-aware reading progress bar with reading-time estimates and optional per-note resume prompts.",
+  "author": "koltensaccount",
   "private": true,
   "scripts": {
     "check": "node scripts/check.cjs",

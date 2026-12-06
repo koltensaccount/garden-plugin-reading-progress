@@ -8,7 +8,10 @@
 }
 .dg-reading-progress[hidden] { display: none; }
 .dg-reading-progress-bottom { inset: auto 0 0; }
-.dg-reading-progress-track { background: var(--background-modifier-border, transparent); }
+.dg-reading-progress-track {
+  background: var(--background-modifier-border, transparent);
+  background: color-mix(in srgb, var(--background-modifier-border, transparent) 55%, transparent);
+}
 .dg-reading-progress-fill {
   width: 100%;
   height: 100%;
@@ -18,11 +21,56 @@
   border-radius: 0 2px 2px 0;
   transition: transform 100ms linear;
 }
-@media (prefers-reduced-motion: reduce) {
-  .dg-reading-progress-fill { transition: none; }
+.dg-reading-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted, currentColor);
 }
-@media print { .dg-reading-progress { display: none; } }
-.dg-reading-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 10px 0; font-size: 13px; color: var(--text-muted); }
-.dg-reading-meta button { border: 0; background: transparent; color: var(--text-accent); box-shadow: none; padding: 2px 0; font-size: inherit; }
+.dg-reading-meta[hidden],
 .dg-reading-meta [hidden] { display: none; }
-@media print { .dg-reading-meta { display: none !important; } }
+.dg-reading-meta button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--interactive-accent, var(--text-accent, var(--color-accent, currentColor))) 10%, transparent);
+  color: var(--text-accent, var(--interactive-accent, var(--color-accent, currentColor)));
+  box-shadow: none;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+@media (pointer: coarse) {
+  .dg-reading-meta button {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dg-reading-meta button:hover {
+    background: color-mix(in srgb, var(--interactive-accent, var(--text-accent, var(--color-accent, currentColor))) 16%, transparent);
+  }
+}
+.dg-reading-meta button:active {
+  background: color-mix(in srgb, var(--interactive-accent, var(--text-accent, var(--color-accent, currentColor))) 22%, transparent);
+}
+.dg-reading-meta button:focus-visible {
+  outline: 2px solid var(--interactive-accent, var(--text-accent, var(--color-accent, currentColor)));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-reading-progress-fill,
+  .dg-reading-meta button { transition: none; }
+}
+@media print {
+  .dg-reading-progress,
+  .dg-reading-meta { display: none; }
+}

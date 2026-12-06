@@ -16,7 +16,7 @@
   "settings": [
     {
       "key": "height",
-      "name": "Bar height (px)",
+      "name": "Bar height (1-12 px)",
       "type": "number",
       "default": 3
     },
@@ -46,13 +46,13 @@
     },
     {
       "key": "resumeReading",
-      "name": "Offer resume reading",
+      "name": "Offer to resume reading",
       "type": "boolean",
       "default": false
     },
     {
       "key": "wordsPerMinute",
-      "name": "Reading speed (words/minute)",
+      "name": "Reading speed (120-400 words/min)",
       "type": "number",
       "default": 220
     }
